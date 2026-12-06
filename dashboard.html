@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>کارنامه | پیگیری درخواست‌های شغلی</title>
+  <link rel="icon" href="assets/icon32.png">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="dashboard.html" aria-label="کارنامه، داشبورد">
+        <img src="assets/icon48.png" width="36" height="36" alt="">
+        <span>کارنامه</span>
+      </a>
+      <a class="site-link" href="https://jobvision.ir/my-applications" target="_blank" rel="noopener noreferrer">
+        <span>درخواست‌ها در جاب‌ویژن</span><i data-icon="external"></i>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">پیگیری درخواست‌های شغلی</h1>
+        <p class="hero-description">وضعیت بررسی رزومه، بسته‌شدن آگهی و مشاهده‌های کارفرما را یک‌جا ببینید.</p>
+        <div class="hero-actions">
+          <button type="button" class="button button-sync" id="sync-button">
+            <i data-icon="refresh"></i><span>همگام‌سازی با جاب‌ویژن</span>
+          </button>
+          <span class="source-label" id="source-label"><span></span>نمایش داده‌های نمونه</span>
+        </div>
+      </div>
+      <div class="hero-meter" aria-label="نرخ مشاهدهٔ رزومه">
+        <div class="hero-meter-heading">
+          <span class="meter-icon"><i data-icon="eye"></i></span>
+          <span>نرخ مشاهدهٔ رزومه</span>
+        </div>
+        <strong id="rate-value">—</strong>
+        <progress id="rate-progress" value="0" max="100" aria-label="درصد مشاهدهٔ رزومه"></progress>
+        <span id="rate-caption">درخواست‌های دارای زمان مشاهده</span>
+      </div>
+    </section>
+
+    <div id="sync-status" class="sync-status" role="status" hidden>
+      <i data-icon="info"></i><div id="sync-message"></div>
+      <a id="login-link" class="inline-link" href="https://jobvision.ir/my-applications" target="_blank" rel="noopener noreferrer" hidden>ورود به جاب‌ویژن</a>
+      <button type="button" id="cancel-sync" class="button button-quiet" hidden>لغو</button>
+    </div>
+
+    <section class="metrics" id="metrics" aria-label="خلاصهٔ درخواست‌ها"></section>
+
+    <div class="workspace">
+      <section class="panel inbox" aria-labelledby="inbox-title">
+        <div class="inbox-heading">
+          <div>
+            <h2 id="inbox-title">درخواست‌های من</h2>
+            <p id="results-summary" class="subtle" aria-live="polite"></p>
+          </div>
+          <label class="search">
+            <i data-icon="search"></i>
+            <input id="search" type="search" placeholder="نام شغل یا شرکت" autocomplete="off" aria-label="جست‌وجوی نام شغل یا شرکت">
+          </label>
+        </div>
+        <div class="views" id="views" role="group" aria-label="نمای درخواست‌ها"></div>
+        <div class="filters">
+          <label class="select"><span>مرحله</span>
+            <select id="stage-filter" aria-label="فیلتر مرحلهٔ بررسی"></select><i data-icon="down"></i>
+          </label>
+          <label class="select"><span>آگهی</span>
+            <select id="listing-filter" aria-label="فیلتر وضعیت آگهی">
+              <option value="any">همه آگهی‌ها</option><option value="open">باز</option><option value="closed">بسته</option>
+            </select><i data-icon="down"></i>
+          </label>
+          <label class="select sort"><i data-icon="sort"></i>
+            <select id="sort" aria-label="مرتب‌سازی">
+              <option value="activity">فعالیت اخیر</option><option value="submission">آخرین ارسال</option><option value="view">آخرین مشاهده‌ها</option>
+            </select><i data-icon="down"></i>
+          </label>
+        </div>
+        <div class="row-layout table-head" aria-hidden="true">
+          <span>موقعیت شغلی</span><span>مرحله و آگهی</span><span>اولین مشاهده</span><span></span>
+        </div>
+        <ul class="applications" id="applications" aria-label="فهرست درخواست‌ها"></ul>
+        <div class="empty" id="empty" hidden>
+          <span class="empty-icon"><i data-icon="search"></i></span>
+          <strong id="empty-title"></strong><p id="empty-text"></p>
+          <button id="reset-filters" type="button" class="button button-outline" hidden>پاک کردن فیلترها</button>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="صفحه‌بندی درخواست‌ها" hidden>
+          <button type="button" id="prev-page" class="button button-outline"><i data-icon="right"></i>قبلی</button>
+          <span id="page-label"></span>
+          <button type="button" id="next-page" class="button button-outline">بعدی<i data-icon="left"></i></button>
+        </nav>
+      </section>
+
+      <aside class="panel recent" aria-labelledby="recent-title">
+        <div class="recent-heading">
+          <span class="recent-icon"><i data-icon="eye"></i></span>
+          <div><h2 id="recent-title">مشاهده‌های اخیر</h2><p class="subtle">اولین مشاهدهٔ هر رزومه توسط کارفرما</p></div>
+        </div>
+        <ul id="recent-views" class="recent-list"></ul>
+        <p id="recent-empty" class="recent-empty" hidden>هنوز زمانی برای مشاهدهٔ رزومه‌ها ثبت نشده.</p>
+        <button id="all-seen" class="button button-quiet recent-link" type="button">همهٔ مشاهده‌ها<i data-icon="left"></i></button>
+      </aside>
+    </div>
+
+    <footer><i data-icon="lock"></i><span>داده‌های همگام‌شده در همین مرورگر ذخیره می‌شوند.</span></footer>
+  </main>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <span class="company-mark" id="detail-mark"></span>
+        <div><h2 id="details-title" dir="auto"></h2><p class="subtle" id="detail-company"></p></div>
+        <form method="dialog"><button class="icon-button" aria-label="بستن جزئیات"><i data-icon="x"></i></button></form>
+      </div>
+      <div id="detail-badges" class="badges"></div>
+      <dl class="detail-grid" id="detail-facts"></dl>
+      <section class="detail-section" id="feedback-section" hidden>
+        <h3>بازخورد کارفرما</h3><p id="detail-feedback" dir="auto"></p>
+      </section>
+      <section class="detail-section">
+        <h3>تغییرات ثبت‌شده در کارنامه</h3>
+        <ol class="timeline" id="detail-history"></ol>
+      </section>
+      <a id="detail-link" class="button button-outline detail-link" target="_blank" rel="noopener noreferrer">صفحهٔ آگهی در جاب‌ویژن<i data-icon="external"></i></a>
+    </div>
+  </dialog>
+</body>
+</html>

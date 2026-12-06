@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "کارنامه | پیگیری جاب‌ویژن",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "داشبورد فارسی برای پیگیری رزومه‌های ارسال‌شده در جاب‌ویژن.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "باز کردن کارنامه",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jobvision.ir/my-applications*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://jobvision.ir/my-applications*"
+      ],
+      "js": [
+        "relay.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
